@@ -1,0 +1,107 @@
+﻿@model List<GLMS.Web.Models.Contract>
+
+@{
+    var contracts = Model ?? new List<GLMS.Web.Models.Contract>();
+}
+
+<h2>Contracts</h2>
+
+<a asp-controller="Contract" asp-action="Create" class="btn btn-dark mb-3">
+    Create New Contract
+</a>
+
+<p>Total Contracts: @contracts.Count</p>
+
+<form asp-controller="Contract" asp-action="Index" method="get" class="mb-3">
+    <div class="row">
+
+        <div class="col">
+            <label>Start Date</label>
+            <input type="date" name="startDate" class="form-control" />
+        </div>
+
+        <div class="col">
+            <label>End Date</label>
+            <input type="date" name="endDate" class="form-control" />
+        </div>
+
+        <div class="col">
+            <label>Status</label>
+            <select name="status" class="form-control">
+                <option value="">All</option>
+                <option value="Draft">Draft</option>
+                <option value="Active">Active</option>
+                <option value="Expired">Expired</option>
+                <option value="OnHold">OnHold</option>
+            </select>
+        </div>
+
+        <div class="col d-flex align-items-end">
+            <button type="submit" class="btn btn-dark w-100">Filter</button>
+        </div>
+
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Client</th>
+            <th>Service Level</th>
+            <th>Status</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Agreement</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (contracts.Any())
+        {
+            foreach (var c in contracts)
+            {
+                <tr>
+                    <td>@c.Client?.Name</td>
+                    <td>@c.ServiceLevel</td>
+                    <td>@c.Status</td>
+                    <td>@c.StartDate.ToShortDateString()</td>
+                    <td>@c.EndDate.ToShortDateString()</td>
+
+                    <!-- AGREEMENT -->
+                    <td>
+                        @if (!string.IsNullOrEmpty(c.FilePath))
+                        {
+                            <a href="@c.FilePath" target="_blank" class="btn btn-sm btn-primary">
+                                Download PDF
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No file</span>
+                        }
+                    </td>
+
+                    <!-- ACTIONS -->
+                    <td>
+                        <a asp-controller="Contract"
+                           asp-action="Delete"
+                           asp-route-id="@c.Id"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this contract?')">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center text-muted">
+                    No contracts found
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

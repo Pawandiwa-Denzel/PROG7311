@@ -1,0 +1,28 @@
+TEST HITCREATE POST HIT
+The Client field is required.
+CREATE POST HIT
+The Client field is required.
+CREATE POST HIT
+The Client field is required.
+CREATE POST HIT
+The Client field is required.
+The signedAgreement field is required.
+CREATE POST HIT
+The Client field is required.
+The Client field is required.
+POST ENTERED
+The Client field is required.
+POST ENTERED
+The Client field is required.
+POST ENTERED
+The Client field is required.
+REACHED CONTROLLER
+REAL POST HIT
+REAL POST HIT
+REAL POST HIT
+REAL POST HIT
+REAL POST HIT
+REAL POST HIT
+REAL POST HIT
+REAL POST HIT
+REAL POST HIT

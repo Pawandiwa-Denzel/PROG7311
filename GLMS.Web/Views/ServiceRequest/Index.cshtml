@@ -1,0 +1,38 @@
+﻿@model List<GLMS.Web.Models.ServiceRequest>
+
+<h2>Service Requests</h2>
+
+<a class="btn btn-dark mb-3" href="/ServiceRequest/Create">Create Request</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Contract</th>
+            <th>Description</th>
+            <th>Cost USD</th>
+            <th>Cost ZAR</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Contract?.ServiceLevel</td>
+                <td>@r.Description</td>
+                <td>@r.CostUSD</td>
+                <td>@r.CostZAR</td>
+                <td>@r.Status</td>
+                <td>
+                    <a class="btn btn-danger btn-sm"
+                       href="/ServiceRequest/Delete/@r.Id"
+                       onclick="return confirm('Delete this request?')">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

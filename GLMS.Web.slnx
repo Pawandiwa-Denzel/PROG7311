@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GLMS.Tests/GLMS.Tests.csproj" Id="53e799fa-535d-42f3-be8d-0b68c211a11d" />
+  <Project Path="GLMS.Web/GLMS.Web.csproj" />
+</Solution>
